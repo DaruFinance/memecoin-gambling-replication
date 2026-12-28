@@ -1,0 +1,189 @@
+name,value,source
+HlLossBp,1.0,"1 - pooled RTP, basis points"
+HlLossBpHi,12,"1 - lower bound of the RTP interval, basis points"
+LevBest,101,break-even leverage against Plinko 16 high
+LevWorst,519,break-even leverage against American roulette
+LevBestLo,8,"same at the lower bound, Plinko 16 high"
+LevWorstLo,43,"same at the lower bound, American roulette"
+PermBound,5.47\%,"(B+1-k)/(B+1), B=200, k=190"
+Kappa,0.1657,max over u of u^2 (1 - Phi(u))
+UStar,1.191,its argmax
+VStar,1.91,variance ratio of the least favourable law at the 5% level
+VShare,52\%,share of wallets at that variance when E[V] = 1
+BoundFive,6.13\%,kappa / z^2 at the 5% level
+BoundOne,3.06\%,same at the 1% level
+AlphaFlip,4.16\%,level at which z^2 = 3
+BoundB,6.39\%,limits.json
+SizeB,5.45\%,limits.json
+LogSpread,4.7\%,limits.json
+ShapeAny,27\%,limits.json
+ShapeUni,12.9\%,limits.json
+ShapeSym,8.2\%,limits.json
+MemeVMin,1.66,limits.json
+MemeVEqual,1.66,limits.json
+MemeRhoTen,0.073,limits.json
+MemeHfourTwo,10.58\%,"H4 share, two decimals"
+MemeHfourLoTwo,10.51\%,
+MemeHfourHiTwo,10.66\%,
+HlVMin,0.96,limits.json
+HlVEqual,1.08,limits.json
+HlRhoTen,0.009,limits.json
+HlHfourTwo,6.14\%,"H4 share, two decimals"
+HlHfourLoTwo,5.98\%,
+HlHfourHiTwo,6.30\%,
+PmVMin,0.35,limits.json
+PmVEqual,0.63,limits.json
+PmHfourTwo,2.22\%,"H4 share, two decimals"
+PmHfourLoTwo,2.13\%,
+PmHfourHiTwo,2.31\%,
+FlowRetailN,"44,114,785",s3_secondary meme_classes_sol
+FlowRetailIn,46.35,million SOL
+FlowRetailOut,34.93,million SOL
+FlowRetailNet,$-$11.42,million SOL
+FlowCreatorN,"959,116",s3_secondary meme_classes_sol
+FlowCreatorIn,2.72,million SOL
+FlowCreatorOut,4.24,million SOL
+FlowCreatorNet,$+$1.52,million SOL
+FlowLaunchN,"2,219,205",s3_secondary meme_classes_sol
+FlowLaunchIn,3.08,million SOL
+FlowLaunchOut,4.57,million SOL
+FlowLaunchNet,$+$1.49,million SOL
+FlowProtocolN,"162,325",s3_secondary meme_classes_sol
+FlowProtocolIn,0.57,million SOL
+FlowProtocolOut,0.70,million SOL
+FlowProtocolNet,$+$0.13,million SOL
+FlowAtomicN,"684,883",s3_secondary meme_classes_sol
+FlowAtomicIn,3.62,million SOL
+FlowAtomicOut,2.76,million SOL
+FlowAtomicNet,$-$0.87,million SOL
+FlowHourN,"5,181,037",s3_secondary meme_classes_sol
+FlowHourIn,14.14,million SOL
+FlowHourOut,12.08,million SOL
+FlowHourNet,$-$2.07,million SOL
+FlowNoBasisN,"4,370,076",s3_secondary meme_classes_sol
+FlowNoBasisIn,3.97,million SOL
+FlowNoBasisOut,8.31,million SOL
+FlowNoBasisNet,$+$4.34,million SOL
+FlowAllN,"57,691,472",all classes
+FlowAllIn,74.45,
+FlowAllOut,67.59,
+FlowAllNet,$-$6.86,
+FlowAllRTP,0.908,
+InsiderNet,3.02,"creators plus launch-block buyers, million SOL"
+InsiderShare,26\%,relative to the retail net loss
+FlowRetailLoss,11.42,
+FlowNoBasisGain,4.34,
+BoundNoBasis,0.859,retail pooled with positions without a cost basis
+BoundOutsiders,0.853,"retail, bots, high-frequency wallets and positions without a cost basis"
+HlPreN,"122,917",episodes open at the window start
+HlPreShare,2.3\%,relative to retail plus carried-over episodes
+SbJack,17\%,"Sweet Bonanza, share of payout from 100x or more (approximate law)"
+MemeHfourElig,9.8\%,share of retail wallets in H4
+MemeHfiveElig,3.6\%,share of retail wallets in H5
+HlHfourElig,34.6\%,share of retail wallets in H4
+HlHfiveElig,15.3\%,share of retail wallets in H5
+PmHfourElig,31.8\%,share of retail wallets in H4
+PmHfiveElig,15.7\%,share of retail wallets in H5
+MemeDecTwo,0.249,
+MemeDecTenLo,2,SOL
+MemeDecOneHi,0.0015,SOL
+PmDecOne,1.137,
+PmDecOneHi,1.03,US$
+RobNoLiq,0.906,s2_results robustness_pooled_rtp
+ConcPlinkoOne,21\%,concentration.json
+ConcPlinkoTwo,38\%,
+ConcRouOne,49\%,
+ConcRouTwo,24\%,
+StyleRhoFive,0.56,theorem_checks.json
+StyleRhoTen,0.33,theorem_checks.json
+StyleRhoForty,0.01,theorem_checks.json
+AllWal,7.3,"retail wallets over the three venues, million"
+SoneAllBets,"5,732,085",
+SoneExcl,"485,313",
+CensusGap,5\%,launches in the second source missing from the main data
+SimLeadLo,1.2\%,sim_tests.json
+SimLeadHi,4.5\%,sim_tests.json
+SimLeadSe,0.3\%,sim_tests.json
+SimQuitH,35.3\%,sim_tests.json
+SimFactorH,26.0\%,sim_tests.json
+SimStyleRank,100.0\%,sim_tests.json
+SimSkewFew,23.6\%,sim_tests.json
+SimSkew,15.6\%,sim_tests.json
+SimSkewMany,8.6\%,sim_tests.json
+SimSkewFewT,23.0\%,sim_tests.json
+SimStyleT,15.5\%,sim_tests.json
+SimTalent,7.3\%,sim_tests.json
+SimEdge,6.7\%,sim_tests.json
+SimGrad,13.0\%,sim_tests.json
+SimGradStake,1.9\%,sim_tests.json
+SimGrow,100.0\%,sim_tests.json
+SimGrowDay,2.6\%,sim_tests.json
+SimGrowPrev,2.5\%,sim_tests.json
+SimSes,7.6\%,sim_tests.json
+SimSesDown,11.6\%,sim_tests.json
+SimSesPrev,2.6\%,sim_tests.json
+SimSesPrevDown,2.6\%,sim_tests.json
+SimEdgeCount,29.3\%,sim_tests.json
+SimSpread,4.6\%,sim_tests.json
+SimShockRule,49.0\%,sim_tests.json
+SimIidRule,10.7\%,sim_tests.json
+SimSkewManyT,1.3\%,sim_tests.json
+SkewNull,51\%,skewed_null.json
+StakeTopDec,73\%,meme_checks.json
+RtpNoTopDec,0.868,meme_checks.json
+BigPos,1.1\%,meme_checks.json
+BigStake,40\%,meme_checks.json
+BigRtp,0.575,meme_checks.json
+BigRest,0.872,meme_checks.json
+BigLoss,69\%,meme_checks.json
+BuyPool,0.661,meme_checks.json
+BuyCurve,0.983,meme_checks.json
+MedWal,0.12,meme_checks.json
+MedWalTenth,0.64,meme_checks.json
+DayAuto,0.61,meme_checks.json
+BlockLo,0.680,meme_checks.json
+BlockHi,0.794,meme_checks.json
+NoSepRtp,0.772,meme_checks.json
+SepRtp,0.557,meme_checks.json
+TenthLo,23.9\%,meme_checks.json
+TenthHi,49.0\%,meme_checks.json
+TenthSB,20.6\%,meme_checks.json
+TenthSBLo,$-$2.1,meme_checks.json
+TenthSBHi,0.6,meme_checks.json
+ZsqCap,2.35,meme_checks.json
+LimitMeas,15.0\%,meme_checks.json
+ShareBottom,21.6\%,meme_checks.json
+CountFew,6.1\%,meme_checks.json
+CountMany,33.0\%,meme_checks.json
+IccSame,0.27,meme_checks.json
+IccDiff,0.22,meme_checks.json
+LeadAll,"71,492",leader_test.json
+LeadElig,"714,920",leader_test.json
+LeadPos,"1,000,430",leader_test.json
+LeadRtp,0.972,leader_test.json
+LeadBench,0.683,leader_test.json
+Lead,0.288,leader_test.json
+LeadT,17,leader_test.json
+LeadPosDays,21,leader_test.json
+LeadDays,22,leader_test.json
+LeadStage,0.116,leader_test.json
+LeadStageBench,0.856,leader_test.json
+LeadExplained,60\%,leader_test.json
+LeadFine,0.100,leader_test.json
+LeadFineBench,0.871,leader_test.json
+LeadFineExplained,65\%,leader_test.json
+LeadSmallRtp,1.021,leader_test.json
+LeadStageSe,0.007,leader_test.json
+LeadTen,0.263,leader_test.json
+LeadPrev,0.260,leader_test.json
+LeadPrevStage,0.104,leader_test.json
+LeadLo,0.089,leader_test.json
+LeadHi,0.321,leader_test.json
+LeadTmin,6.9,leader_test.json
+LeadOpen,9.3\%,leader_test.json
+LeadOne,46\%,leader_test.json
+LeadLooLo,0.086,leader_test.json
+LeadMaxDay,16\%,leader_test.json
+LeadAuto,0.22,leader_test.json
+LagRtp,0.187,leader_test.json
+LagLead,$-$0.132,leader_test.json

@@ -8,7 +8,7 @@ The download runs in four stages, one file at a time:
 In stages 3 and 4 each raw file is deleted once its reduced copy is written. Writes to data/hf_pumpfun_v2 (stages 3 and 4
 go to swap_lean/ and txmeta_lean/). The run can be restarted: files listed in _done.txt and complete files already on disk
 are skipped.
-Run: python3 pull_corpus.py
+Run: python3 pull_corpus.py [last stage, 1 to 4]   (default 4; 1 downloads only the create and graduate events, 0.36 GB)
 """
 import os
 import shutil
@@ -29,6 +29,9 @@ REVISION = "68276cd008872d3ca623ace95865d487af5ca143"
 ROOT = f"{DATA}/hf_pumpfun_v2"
 RAW = f"{ROOT}/_raw_tmp"
 DONE = f"{ROOT}/_done.txt"
+LAST = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+if LAST not in (1, 2, 3, 4):
+    sys.exit("the last stage is a number from 1 to 4")
 
 
 def log(msg):
@@ -89,12 +92,17 @@ log("listing: " + ", ".join(f"{k}={len(v)}" for k, v in sorted(by_kind.items()))
 log("stage 1: create + graduate")
 for f in by_kind["create"] + by_kind["graduate"]:
     fetch(f, ROOT)
+if LAST == 1:
+    log("stage 1 done")
+    sys.exit()
 log("stage 2: trade")
 for i, f in enumerate(by_kind["trade"], 1):
     fetch(f, ROOT)
     if i % 10 == 0:
         log(f"trade {i}/{len(by_kind['trade'])}")
 log("stages 1-2 done")
+if LAST == 2:
+    sys.exit()
 
 c = duckdb.connect()
 c.sql(f"set threads=4; set memory_limit='6GB'; set temp_directory='{TMP}'")
@@ -126,6 +134,8 @@ def stream(kind, select_sql):
 
 stream("swap", f"select {SWAP_COLS} from '{{src}}' "
                "where input_mint in (select mint from mints) or output_mint in (select mint from mints)")
+if LAST == 3:
+    sys.exit()
 stream("txmeta", f"select {TX_COLS} from '{{src}}'")
 shutil.rmtree(RAW, ignore_errors=True)
 log("all done")

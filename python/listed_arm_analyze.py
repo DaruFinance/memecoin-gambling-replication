@@ -2,8 +2,8 @@
 Study 3 registration).
 
 Each record in DATA/cg/arm_bets_v2.jsonl holds K = 5 bets for one listed coin: entry time uniform over the coin's history,
-holding period log-uniform between 1 minute and 7 days, with entry and exit prices. The prices were pulled from CoinGecko's
-paid API, and that price pull is not included in this repository. The records are the re-priced set of Study 3 registration,
+holding period log-uniform between 1 minute and 7 days, with entry and exit prices. The prices were pulled from the
+CoinGecko API under a complimentary research plan, and that price pull is not included in this repository. The records are the re-priced set of Study 3 registration,
 Erratum S3-E2 item 4 (no lookahead, coin-side token).
 X = P_exit / P_entry * (1 - c)^2 with c = 30 bp per side (sensitivities at 10 and 100 bp).
 Dead-pool sensitivity: X = 0 when the exit price is more than 7 days older than the exit time.

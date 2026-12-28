@@ -5,20 +5,21 @@ Per venue: position win rate, median multiple and survival P(X >= m); wallet out
 wallets ahead by number of positions. The position and wallet counts and the share of wallets ahead are checked against
 the Study 3 primary results (REG) before anything is written.
 
-Reads the inputs of s3_analyze.py. Writes AGG/retail_shape_stats.json.
+Reads the inputs of s3_analyze.py. Writes AGG/retail_shape_stats.json after each venue; the entry of a venue that is not run
+stays as it is in the file.
 
-Run: python retail_shape_stats.py
+Run: python retail_shape_stats.py [meme] [pm]   (no argument runs both)
 """
 import json
 import os
-import sys
 
 import duckdb
 
 from s3_analyze import load_meme, load_pm
-from config import AGG, DATA, TMP
+from config import DATA, TMP, save_part, venues_from_argv
 
 D = DATA
+run = venues_from_argv(("meme", "pm"))
 REG = {"meme": (44_114_785, 6_693_737, 0.14127997559509733), "pm": (21_428_139, 327_866, 0.3901227940683084)}
 
 c = duckdb.connect()
@@ -26,6 +27,8 @@ c.sql(f"set threads=2; set memory_limit='4GB'; set preserve_insertion_order=fals
       f"set temp_directory='{TMP}/retail_shape_stats_{os.getpid()}'; set TimeZone='UTC'")
 out = {}
 for v, loader in (("meme", load_meme), ("pm", load_pm)):
+    if v not in run:
+        continue
     sql = loader()[1]
     c.sql(f"create or replace temp table p as select wh, cash_in, cash_out, cash_out / cash_in x from ({sql}) "
           f"where isfinite(cash_out) and cash_in > 0")
@@ -43,5 +46,5 @@ for v, loader in (("meme", load_meme), ("pm", load_pm)):
                                             count(*), avg((co > ci)::int), sum(co) / sum(ci) from w group by b order by min(k)""").fetchall()}
     out[v] = {"positions": n, "wallets": nw, "share_ahead": ahead, "median_x": med, "win_rate": win, "surv": surv,
               "wallet_buckets": buckets, "by_positions": by_k}
+    save_part("retail_shape_stats.json", out, ["meme", "pm"])
     print(v, json.dumps(out[v], default=float), flush=True)
-json.dump(out, open(f"{AGG}/retail_shape_stats.json", "w"), indent=1, default=float)

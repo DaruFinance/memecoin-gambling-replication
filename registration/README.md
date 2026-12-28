@@ -1,7 +1,11 @@
 # Registration record
 
-The study was registered before any outcome was computed, and every later amendment and erratum was registered before it
-was applied. This folder holds the record.
+This folder holds the registration record. Every amendment and erratum was registered before it was applied.
+
+- H1 and H2 were registered for memecoins on 23 September 2026, before any profit or loss was computed.
+- All four tests (H1, H2, H4 and H5) were registered for Hyperliquid and Polymarket on 10 October 2026, before any outcome on
+  those venues was computed in this study. Part of the Polymarket record had been examined earlier, in an unrelated study.
+- H4 and H5 were registered for memecoins on the same day, after the memecoin results for H1 and H2 were known.
 
 - `study1_registration.txt`: random memecoin bets (Study 1).
 - `study2_registration.txt`: memecoin retail positions (Study 2).
