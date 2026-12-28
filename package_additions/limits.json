@@ -1,0 +1,40 @@
+{
+ "B200": {
+  "size": 0.05445924247463266,
+  "limit": 0.06388567289103299,
+  "v_star": 1.802912503425114,
+  "share_at_v_star": 0.554658086901185
+ },
+ "lognormal spread, mean 1": {
+  "0.25": 0.053908285752228544,
+  "0.5": 0.05245016876475649,
+  "1.0": 0.04717451325132418,
+  "1.5": 0.03904465508736657,
+  "2.0": 0.029756178310223723
+ },
+ "mixed law check": 0.0632275,
+ "shapes": {
+  "any": 0.26986594878405407,
+  "unimodal": 0.1292445399900987,
+  "symmetric_unimodal": 0.08213589135312095,
+  "normal": 0.06125076750546541
+ },
+ "meme": {
+  "share": 0.10582232654967476,
+  "smallest_mean_variance_ratio": 1.6564328394908088,
+  "common_variance_ratio": 1.6608464562524594,
+  "correlation_ten_positions": 0.07342738402805105
+ },
+ "hl": {
+  "share": 0.061357366624585026,
+  "smallest_mean_variance_ratio": 0.960424518486948,
+  "common_variance_ratio": 1.0803675570358453,
+  "correlation_ten_positions": 0.008929728559538367
+ },
+ "pm": {
+  "share": 0.022207951539316796,
+  "smallest_mean_variance_ratio": 0.34762021802910226,
+  "common_variance_ratio": 0.6283913768395695,
+  "correlation_ten_positions": -0.041289847017825614
+ }
+}

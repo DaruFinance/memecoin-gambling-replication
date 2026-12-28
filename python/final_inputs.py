@@ -13,17 +13,19 @@ Writes to data/:
    10,000,000 (pool_lookups_by_bet_extra.parquet, pool_lookups_extra.parquet); their peak windows
    (pool_peak_windows_extra.parquet); and end-of-data lookups for their pools, lids offset by 20,000,000, used by Study 2's
    liquidation (pool_lookups_final_extra.parquet).
+Writes the number of rows of (2) to AGG/census_counts.json.
 Reads data/bets_v2.parquet, data/_mints.parquet, data/tsec.parquet, data/s2_slot_time.parquet and the corpus in
 data/hf_pumpfun_v2. Uses one thread and 1.5 GB of memory.
 Run: python3 final_inputs.py
 """
+import json
 import os
 
 import duckdb
 import numpy as np
 import pandas as pd
 
-from config import DATA, TMP
+from config import AGG, DATA, TMP
 
 D = DATA
 R = f"{D}/hf_pumpfun_v2"
@@ -104,5 +106,6 @@ fin = pd.DataFrame({"pool": sorted(gi.pool.unique())})
 fin["t_s"] = int(END.timestamp())
 fin["lid"] = 20_000_000 + np.arange(len(fin), dtype=np.int64)
 fin.to_parquet(f"{D}/pool_lookups_final_extra.parquet", index=False)
+json.dump({"graduations_inferred": len(gi)}, open(f"{AGG}/census_counts.json", "w"))
 print(f"bets on these tokens: {g.bet_id.nunique():,}; pool-phase lookups by role: {look.role.value_counts().to_dict()}; "
       f"unique: {len(uniq):,}; peak windows: {len(pk):,}; end-of-data pools: {len(fin):,}", flush=True)
